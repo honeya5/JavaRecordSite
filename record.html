@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Advanced Java Lab Record</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        .topbar {
+            background: #10e4eb;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .topbar h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+        .topbar .student {
+            font-size: 14px;
+        }
+        .topbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .layout {
+            display: flex;
+            height: calc(100vh - 50px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            background: #f1f1f1;
+            border-right: 1px solid #ccc;
+            overflow-y: auto;
+            padding: 10px 0;
+        }
+        .sidebar h2 {
+            font-size: 18px;
+            padding: 0 16px 10px;
+            margin: 0;
+        }
+        .week-link {
+            display: block;
+            padding: 10px 16px;
+            text-decoration: none;
+            color: #000;
+            font-size: 15px;
+        }
+        .week-link:hover {
+            background: #ddd;
+        }
+        .week-link.active {
+            background: #04aa6d;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Content area */
+        .content {
+            flex: 1;
+            padding: 20px 30px;
+            overflow-y: auto;
+            background: #ffffff;
+        }
+        .week {
+            display: none;
+        }
+        .week.active {
+            display: block;
+        }
+        h2 {
+            margin-top: 0;
+        }
+        h3 {
+            margin-bottom: 5px;
+        }
+        p {
+            line-height: 1.5;
+        }
+        ul, ol {
+            line-height: 1.5;
+        }
+
+        /* CHANGED: code blocks now white/light instead of black */
+        pre {
+            background: #ffffff;           /* white background */
+            color: #000000;               /* black text */
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 14px;
+            border: 1px solid #ddd;       /* light border for notebook feel */
+        }
+
+        code {
+            font-family: Consolas, "Courier New", monospace;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 10px 0 15px;
+        }
+        table, th, td {
+            border: 1px solid #333;
+        }
+        th, td {
+            padding: 8px;
+            vertical-align: top;
+            text-align: left;
+        }
+        th {
+            background: #eaeaea;
+        }
+        .output-img {
+            max-width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-top: 8px;
+            display: block;
+        }
+        .note {
+            font-size: 13px;
+            color: #555;
+        }
+        .image-container {
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+        .image-caption {
+            font-size: 12px;
+            color: #555;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <h1>Advanced Java Lab Record</h1>
+    <div class="student">
+        Name: Morampudi Hansika | Roll No: 23W1A12A5 |
+        <a href="index.html">Back to Home</a>
+    </div>
+</div>
+
+<div class="layout">
+    <!-- LEFT SIDEBAR -->
+    <nav class="sidebar">
+        <h2>Weeks</h2>
+        <a href="#" class="week-link active" data-target="week1">Week 1</a>
+        <a href="#" class="week-link" data-target="week2">Week 2</a>
+        <a href="#" class="week-link" data-target="week3">Week 3</a>
+        <a href="#" class="week-link" data-target="week4">Week 4</a>
+        <a href="#" class="week-link" data-target="week5">Week 5</a>
+    </nav>
+
+    <!-- RIGHT CONTENT -->
+    <main class="content">
+
+        <!-- ================= WEEK 1 ================= -->
+        <section id="week1" class="week active">
+            <h2>Week 1</h2>
+            <h3>Aim</h3>
+            <p>To learn the basic concepts and features of Advanced Java for building web and enterprise applications.</p>
+
+            <h3>1. What are the differences between Core Java and Advanced Java?</h3>
+            <table>
+                <tr>
+                    <th>Core Java</th>
+                    <th>Advanced Java</th>
+                </tr>
+                <tr>
+                    <td>Core Java covers the basics of the Java Programming Language with essential libraries and functions.</td>
+                    <td>Advanced Java deals with topics beyond Core Java, focusing on web and enterprise applications.</td>
+                </tr>
+                <tr>
+                    <td>Includes basic concepts like OOP principles, syntax, data types, and standard libraries.</td>
+                    <td>Involves understanding advanced frameworks and technologies used in large applications.</td>
+                </tr>
+                <tr>
+                    <td>Includes basic libraries like <code>java.lang</code>, <code>java.io</code>, <code>java.math</code>, <code>java.util</code>.</td>
+                    <td>Adds more libraries and APIs, such as JDBC, JSP, Servlets, and EJB.</td>
+                </tr>
+            </table>
+
+            <h3>2. What are the main important features of Applets in Java?</h3>
+            <p>
+                Applets run in a sandboxed environment, which restricts their access to system resources such as memory,
+                processing power, and storage. Applets typically provide limited user interaction, usually through HTML
+                controls or UI components provided by the applet itself.
+            </p>
+
+            <h3>3. What are the key features of Java Servlets?</h3>
+            <ul>
+                <li>Servlets work on the server side.</li>
+                <li>Servlets are capable of handling complex requests obtained from the web server.</li>
+                <li>They generate dynamic responses efficiently.</li>
+            </ul>
+
+            <h3>4. What are the differences between Applets and Servlets in Java?</h3>
+            <table>
+                <tr>
+                    <th>Applets</th>
+                    <th>Servlets</th>
+                </tr>
+                <tr>
+                    <td>Executed on client side.</td>
+                    <td>Executed on server side.</td>
+                </tr>
+                <tr>
+                    <td>Parent packages include <code>java.awt.*</code> and <code>java.applet.*</code>.</td>
+                    <td>Parent packages include <code>javax.servlet.*</code> and <code>javax.servlet.http.*</code>.</td>
+                </tr>
+                <tr>
+                    <td>Require a user interface such as AWT or Swing for execution.</td>
+                    <td>No such GUI is required for execution.</td>
+                </tr>
+                <tr>
+                    <td>More prone to risk as execution is on the client machine.</td>
+                    <td>More secure as execution is under server security.</td>
+                </tr>
+            </table>
+
+            <h3>5. What are the major features of Java compared to other programming languages?</h3>
+            <ul>
+                <li>High cross-functionality and portability—programs written on one platform can run on many platforms (desktops, mobiles, embedded systems).</li>
+                <li>Java is free, simple, object-oriented, distributed, supports multithreading, and offers multimedia and network support.</li>
+                <li>Java is mature, stable and predictable. The Java Class Library enables cross-platform development.</li>
+            </ul>
+
+            <h3>6. What is the main role of JDBC and ODBC in database connectivity?</h3>
+            <ul>
+                <li><strong>JDBC</strong> is Java-specific and designed for Java applications to connect with relational databases.</li>
+                <li><strong>ODBC</strong> is language-independent and enables applications in various languages to connect with databases.</li>
+            </ul>
+
+            <h3>7. What are the differences between ODBC and JDBC?</h3>
+            <table>
+                <tr>
+                    <th>ODBC</th>
+                    <th>JDBC</th>
+                </tr>
+                <tr>
+                    <td>Stands for Open Database Connectivity.</td>
+                    <td>Stands for Java Database Connectivity.</td>
+                </tr>
+                <tr>
+                    <td>Introduced by Microsoft in 1992.</td>
+                    <td>Introduced by Sun Microsystems in 1997.</td>
+                </tr>
+                <tr>
+                    <td>Normally used only on Windows platform.</td>
+                    <td>Can be used on any platform.</td>
+                </tr>
+                <tr>
+                    <td>Procedural in nature.</td>
+                    <td>Object-oriented in nature.</td>
+                </tr>
+            </table>
+
+            <h3>8. What are the differences between Cookies and Sessions in web applications?</h3>
+            <table>
+                <tr>
+                    <th>Cookies</th>
+                    <th>Sessions</th>
+                </tr>
+                <tr>
+                    <td>Stored on the client side.</td>
+                    <td>Stored on the server side.</td>
+                </tr>
+                <tr>
+                    <td>Less secure, as data is exposed to the client.</td>
+                    <td>More secure, as data is stored on the server.</td>
+                </tr>
+                <tr>
+                    <td>Faster, since data is stored locally on the client.</td>
+                    <td>Slightly slower as each request requires server processing.</td>
+                </tr>
+                <tr>
+                    <td>Used by sites such as Google, Facebook, Amazon, YouTube, Netflix etc.</td>
+                    <td>Used by banking websites, e-learning platforms etc.</td>
+                </tr>
+            </table>
+
+            <h3>9. What are the differences between Spring Framework and Spring Boot?</h3>
+            <table>
+                <tr>
+                    <th>Spring</th>
+                    <th>Spring Boot</th>
+                </tr>
+                <tr>
+                    <td>Open-source lightweight framework widely used to develop enterprise applications.</td>
+                    <td>Built on top of the conventional Spring framework, widely used to develop REST APIs.</td>
+                </tr>
+                <tr>
+                    <td>Most important feature is Dependency Injection.</td>
+                    <td>Most important feature is Auto-configuration.</td>
+                </tr>
+                <tr>
+                    <td>Helps to create loosely coupled applications.</td>
+                    <td>Helps to create stand-alone applications.</td>
+                </tr>
+            </table>
+
+            <h3>10. What are the differences between standalone applications and web applications?</h3>
+            <table>
+                <tr>
+                    <th>Standalone</th>
+                    <th>Web</th>
+                </tr>
+                <tr>
+                    <td>Can be used offline, ideal for intermittent internet access.</td>
+                    <td>Requires a constant internet connection, enabling real-time collaboration.</td>
+                </tr>
+                <tr>
+                    <td>Requires installation on the user's device.</td>
+                    <td>Accessed through a browser, eliminating the need for installation.</td>
+                </tr>
+            </table>
+
+            <h3>11. What are the basic requirements for executing a web application?</h3>
+            <ul>
+                <li>User Management</li>
+                <li>Security</li>
+                <li>Authentication</li>
+                <li>Data Requirements</li>
+            </ul>
+        </section>
+
+        <!-- ================= WEEK 2 ================= -->
+        <section id="week2" class="week">
+            <h2>Week 2</h2>
+            <h3>Aim</h3>
+            <p>
+                To develop a standalone Java application in NetBeans that connects to an MS Access database,
+                performs CRUD operations, and displays dynamic data based on the database content.
+            </p>
+
+            <h3>Procedure / Steps</h3>
+            <ol>
+                <li><strong>Open NetBeans IDE:</strong><br>
+                    Launch NetBeans from the desktop or start menu.
+                    <div class="image-container">
+                        <img src="images/week2_output1.png" class="output-img" alt="NetBeans IDE Launch">
+                        <p class="image-caption"> </p>
+                    </div>
+                </li>
+
+                <li><strong>Create a New Project:</strong>
+                    <ul>
+                        <li>Go to <em>File &gt; New Project</em>.</li>
+                        <li>Choose <em>Java</em> under Categories.</li>
+                        <li>Select <em>Java Application</em> as the project type and click <em>Next</em>.</li>
+                    </ul>
+                    <div class="image-container">
+                        <img src="images/week2_output2.png" class="output-img" alt="New Project Wizard">
+                        <p class="image-caption"> </p>
+                    </div>
+                </li>
+
+                <li><strong>Configure the Project:</strong>
+                    <ul>
+                        <li>Enter the desired Project Name and location.</li>
+                        <li>Click <em>Finish</em> to set up the project environment.</li>
+                    </ul>
+                    <div class="image-container">
+                        <img src="images/week2_output3.png" class="output-img" alt="Project Configuration">
+                        <p class="image-caption"> </p>
+                    </div>
+                </li>
+
+                <li><strong>Set Up Development Environment:</strong>
+                    <ul>
+                        <li>NetBeans creates the project structure with folders such as <code>src</code> for source code.</li>
+                        <li>The editor window opens for writing the Java application.</li>
+                    </ul>
+                    <div class="image-container">
+                        <img src="images/week2_output4.png" class="output-img" alt="Project Structure">
+                        <p class="image-caption"> </p>
+                    </div>
+                </li>
+
+                <li><strong>Prepare the Database:</strong>
+                    <ul>
+                        <li>Copy the MS Access database file to a specific location (e.g. <code>D:\database\yourdatabase.accdb</code>).</li>
+                        <li>Use this path in your Java source code.</li>
+                    </ul>
+                    <div class="image-container">
+                        <img src="images/week2_output5.png" class="output-img" alt="Database File Location">
+                        <p class="image-caption"> </p>
+                    </div>
+                </li>
+
+                <li><strong>Add Database Connectivity:</strong>
+                    <ul>
+                        <li>Add the required JDBC driver for MS Access to the project libraries.</li>
+                    </ul>
+                    <div class="image-container">
+                        <img src="images/week2_output6.png" class="output-img" alt="Adding JDBC Driver - Step 1">
+                        <img src="images/week2_output7.png" class="output-img" alt="Adding JDBC Driver - Step 2">
+                        <p class="image-caption"> </p>
+                    </div>
+                </li>
+
+                <li><strong>Write Application Code:</strong>
+                    <ul>
+                        <li>Develop Java code to connect to the database, execute SQL queries and process results.</li>
+                    </ul>
+                    <div class="image-container">
+                        <img src="images/week2_output8.png" class="output-img" alt="Java Application Code">
+                        <p class="image-caption"> </p>
+                    </div>
+                </li>
+
+                <li><strong>Run the Application:</strong>
+                    <ul>
+                        <li>Click <em>Run</em> in NetBeans to execute the project.</li>
+                        <li>Verify that the application connects to the database and shows expected output.</li>
+                    </ul>
+                    <div class="image-container">
+                        <img src="images/week2_output9.png" class="output-img" alt="Application Output">
+                        <p class="image-caption"> </p>
+                    </div>
+                </li>
+
+                <li><strong>Update Database Records (Optional):</strong>
+                    <ul>
+                        <li>Open the MS Access file and add or modify records as needed.</li>
+                        <li>Save and close MS Access.</li>
+                    </ul>
+                </li>
+
+                <li><strong>Re-run Application to Reflect Changes:</strong>
+                    <ul>
+                        <li>Run the Java application again to see updated data reflecting CRUD operations.</li>
+                    </ul>
+                    <div class="image-container">
+                        <img src="images/week2_output10.png" class="output-img" alt="Updated Application Output">
+                        <p class="image-caption"> </p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <!-- ================= WEEK 3 ================= -->
+        <section id="week3" class="week">
+            <h2>Week 3</h2>
+            <h3>Aim</h3>
+            <p>To establish a connection between a Java application and a MySQL database using JDBC.</p>
+
+            <h3>JDBC Connection (Explanation)</h3>
+            <p>
+                In NetBeans, JDBC is used to establish a connection between a Java program and a database.
+                It allows us to execute SQL queries and retrieve results directly from the database.
+                By writing a simple code snippet, we can open the connection, perform operations, and close it securely.
+                This forms the bridge between Java applications and relational databases.
+            </p>
+
+            <h3>Program Code</h3>
+            <pre><code>package week3;
+
+import java.sql.*;
+import java.util.*;
+
+public class Week3 {
+    public static void main(String[] args) {
+        try {
+            // Scanner s = new Scanner(System.in);
+            // System.out.println("Enter values");
+            // int a = s.nextInt();
+            // String ss = s.next();
+
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection con = DriverManager.getConnection(
+                    "jdbc:mysql://localhost/it?useSSL=false",
+                    "root",
+                    ""
+            );
+
+            Statement st = con.createStatement();
+
+            // int create = st.executeUpdate("create table employee (eno int, name varchar(20))");
+            // int insert = st.executeUpdate("insert into employee values(4,'phaneendrakumar')");
+            // int update = st.executeUpdate("update employee set name='vrsec' where eno=4");
+
+            int delete = st.executeUpdate(
+                    "delete from student where roll='238W1A12A3'"
+            );
+
+            ResultSet rs = st.executeQuery("select * from student");
+            while (rs.next()) {
+                System.out.println(rs.getString(1) + "  " + rs.getString(2));
+            }
+
+            con.close();
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+}</code></pre>
+
+
+            <h3>Adding JAR</h3>
+            <p>
+                To enable JDBC connectivity in NetBeans, the required driver JAR file (such as the MySQL Connector/J)
+                must be added to the project libraries. The driver acts as a link between the Java application and the
+                database. Without this driver, the program cannot communicate with MySQL. Adding it ensures smooth
+                execution of SQL operations through JDBC.
+            </p>
+             <div class="image-container">
+                <img src="images/week3_output1.png" class="output-img" alt="Week 3 Output 1">
+                <p class="image-caption">Week 3: JDBC connection, table data and console output.</p>
+             </div>
+
+            <h3>WAMP SQL</h3>
+            <p>
+                WAMPServer provides an SQL console to manage databases effectively.
+                In this console we can create a database, define tables with required fields, and insert values.
+                The stored data can then be accessed and manipulated through JDBC in Java,
+                allowing interaction with real-time records.
+            </p>
+            <div class="image-container">
+                <img src="images/week3_output2.png" class="output-img" alt="Week 3 Output 1">
+                <p class="image-caption"> </p>
+             </div>
+
+            <h3>Running in NetBeans</h3>
+            <p>
+                After setting up the database, adding the driver JAR, and writing the JDBC code,
+                run the project in NetBeans. When executed, the program connects to the database
+                and displays the output (such as retrieved records). This confirms that the JDBC
+                connection and database setup have been done correctly.
+            </p>
+            <div class="image-container">
+                <img src="images/week3_output3.png" class="output-img" alt="Week 3 Output 1">
+                <p class="image-caption"> </p>
+             </div>
+
+            <h3>Accessing Data from Other Computers</h3>
+            <p>
+                We can also access a database stored on another computer by passing its IP address,
+                database name, username and password in the connection string. For this to work,
+                both systems must allow network communication (e.g. through firewall settings).
+                Once connected, the Java program can retrieve and manipulate data stored on the remote database.
+            </p>
+            <div class="image-container">
+                <img src="images/week3_output4.png" class="output-img" alt="Week 3 Output 1">
+                <p class="image-caption"> </p>
+             </div>
+             <div class="image-container">
+                <img src="images/week3_output5.png" class="output-img" alt="Week 3 Output 1">
+                <p class="image-caption"> </p>
+             </div>
+        </section>
+
+        <!-- ================= WEEK 4 ================= -->
+        <section id="week4" class="week">
+            <h2>Week 4</h2>
+
+            <h3>Program 1</h3>
+            <h4>Aim</h4>
+            <p>Write a JDBC program to perform CRUD operations on a student database.</p>
+
+            <h4>SQL Code</h4>
+            <pre><code>CREATE TABLE student (
+    id   INT PRIMARY KEY,
+    name VARCHAR(100),
+    city VARCHAR(100)
+);</code></pre>
+
+            <h4>JDBC Code</h4>
+            <pre><code>package week41;
+
+import java.sql.*;
+
+class week41 {
+    public static void main(String ar[]) {
+        try {
+            String url = "jdbc:mysql://localhost/it?useSSL=false&amp;serverTimezone=UTC";
+
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection c = DriverManager.getConnection(url, "root", ""); // change username/password if needed
+
+            Statement st = c.createStatement();
+
+            st.executeUpdate("insert into students values(1,'Hansika','Vijayawada')");
+            st.executeUpdate("insert into students values(2,'Susanna','Vijayawada')");
+            st.executeUpdate("update students set city='Vijayawada' where id=3");
+            st.executeUpdate("delete from students where id=3");
+
+            ResultSet rs = st.executeQuery("select * from students");
+            while (rs.next()) {
+                System.out.println(
+                        rs.getInt(1) + " " +
+                        rs.getString(2) + " " +
+                        rs.getString(3)
+                );
+            }
+        } catch (Exception ee) {
+            System.out.println(ee);
+        }
+    }
+}</code></pre>
+
+            <div class="image-container">
+                <img src="images/week4_output1.png" class="output-img" alt="Week 4 Program 1 Output">
+                <p class="image-caption"> </p>
+            </div>
+
+            <hr>
+
+            <h3>Program 2</h3>
+            <h4>Aim</h4>
+            <p>
+                Create a table <code>Person</code> with fields: <code>PersonID</code> (int),
+                <code>FirstName</code> (varchar(255)), <code>City</code> (varchar(255)).  
+                Write a JDBC program to connect to the database for inserting data into the Person table using a
+                callable statement.
+            </p>
+
+            <h4>SQL Code</h4>
+            <pre><code>CREATE TABLE Person (
+    PersonID  VARCHAR(100) PRIMARY KEY,
+    FirstName VARCHAR(255)
+);
+
+DELIMITER //
+CREATE PROCEDURE insertPerson (
+    IN p_id    VARCHAR(100),
+    IN p_fname VARCHAR(255)
+)
+BEGIN
+    INSERT INTO Person (PersonID, FirstName)
+    VALUES (p_id, p_fname);
+END //
+DELIMITER ;</code></pre>
+
+            <h4>JDBC Code</h4>
+            <pre><code>package week41;
+
+import java.sql.*;
+
+class week41 {
+    public static void main(String[] args) {
+        try {
+            String url = "jdbc:mysql://localhost/it?useSSL=false&amp;serverTimezone=UTC";
+
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection c = DriverManager.getConnection(url, "root", "");
+
+            CallableStatement cs = c.prepareCall("{call insertPerson(?, ?)}");
+
+            cs.setString(1, "238W1A12A5");
+            cs.setString(2, "Hansika");
+            cs.execute();
+
+            cs.setString(1, "238W1A1299");
+            cs.setString(2, "Vasavi");
+            cs.execute();
+
+            Statement st = c.createStatement();
+            ResultSet rs = st.executeQuery("select * from Person");
+
+            while (rs.next()) {
+                System.out.println(rs.getString(1) + " " + rs.getString(2));
+            }
+
+            rs.close();
+            st.close();
+            cs.close();
+            c.close();
+        } catch (Exception ee) {
+            System.out.println(ee);
+        }
+    }
+}</code></pre>
+
+            <div class="image-container">
+                <img src="images/week4_output2.png" class="output-img" alt="Week 4 Program 2 Output">
+                <p class="image-caption"></p>
+            </div>
+        </section>
+
+        <!-- ================= WEEK 5 (EMPTY TEMPLATE) ================= -->
+        <section id="week5" class="week">
+            <h2>Week 5</h2>
+            <p>You can fill Week 5 content here later (AIM, code, output, etc.).</p>
+        </section>
+
+    </main>
+</div>
+
+<script>
+    // Small JavaScript to switch weeks like W3Schools left menu
+    const links = document.querySelectorAll('.week-link');
+    const weeks = document.querySelectorAll('.week');
+
+    links.forEach(link => {
+        link.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const targetId = this.dataset.target;
+
+            // Update active link
+            links.forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+
+            // Show selected week, hide others
+            weeks.forEach(w => {
+                if (w.id === targetId) {
+                    w.classList.add('active');
+                } else {
+                    w.classList.remove('active');
+                }
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
